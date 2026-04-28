@@ -1,0 +1,102 @@
+{
+  "description": "Test counts for validating plural selectors across CLDR categories",
+  "pluralKeys": [
+    "devices-count",
+    "server-count",
+    "challenge-expires",
+    "mpa-progress",
+    "time-seconds-ago",
+    "time-minutes-ago",
+    "time-hours-ago",
+    "time-days-ago",
+    "time-weeks-ago",
+    "countdown-minutes",
+    "countdown-seconds"
+  ],
+  "testCases": {
+    "english": {
+      "categories": ["one", "other"],
+      "counts": [
+        { "value": 0, "expected": "other" },
+        { "value": 1, "expected": "one" },
+        { "value": 2, "expected": "other" },
+        { "value": 5, "expected": "other" },
+        { "value": 100, "expected": "other" }
+      ]
+    },
+    "arabic": {
+      "categories": ["zero", "one", "two", "few", "many", "other"],
+      "counts": [
+        { "value": 0, "expected": "zero" },
+        { "value": 1, "expected": "one" },
+        { "value": 2, "expected": "two" },
+        { "value": 3, "expected": "few" },
+        { "value": 10, "expected": "few" },
+        { "value": 11, "expected": "many" },
+        { "value": 99, "expected": "many" },
+        { "value": 100, "expected": "other" }
+      ]
+    },
+    "polish": {
+      "categories": ["one", "few", "many", "other"],
+      "counts": [
+        { "value": 1, "expected": "one" },
+        { "value": 2, "expected": "few" },
+        { "value": 4, "expected": "few" },
+        { "value": 5, "expected": "many" },
+        { "value": 21, "expected": "many" },
+        { "value": 22, "expected": "few" },
+        { "value": 25, "expected": "many" }
+      ]
+    },
+    "russian": {
+      "categories": ["one", "few", "many", "other"],
+      "counts": [
+        { "value": 1, "expected": "one" },
+        { "value": 2, "expected": "few" },
+        { "value": 4, "expected": "few" },
+        { "value": 5, "expected": "many" },
+        { "value": 11, "expected": "many" },
+        { "value": 21, "expected": "one" },
+        { "value": 22, "expected": "few" }
+      ]
+    },
+    "japanese": {
+      "categories": ["other"],
+      "counts": [
+        { "value": 0, "expected": "other" },
+        { "value": 1, "expected": "other" },
+        { "value": 2, "expected": "other" },
+        { "value": 100, "expected": "other" }
+      ],
+      "note": "Japanese has no plural distinction - all counts use 'other'"
+    },
+    "chinese": {
+      "categories": ["other"],
+      "counts": [
+        { "value": 0, "expected": "other" },
+        { "value": 1, "expected": "other" },
+        { "value": 2, "expected": "other" },
+        { "value": 100, "expected": "other" }
+      ],
+      "note": "Chinese has no plural distinction - all counts use 'other'"
+    }
+  },
+  "localeMapping": {
+    "ar": "arabic",
+    "pl": "polish",
+    "ru": "russian",
+    "uk": "russian",
+    "cs": "polish",
+    "ja": "japanese",
+    "zh-CN": "chinese",
+    "zh-TW": "chinese",
+    "ko": "japanese",
+    "en": "english",
+    "es": "english",
+    "de": "english",
+    "fr": "english",
+    "it": "english",
+    "pt-BR": "english"
+  }
+}
